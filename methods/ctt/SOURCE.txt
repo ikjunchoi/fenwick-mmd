@@ -1,0 +1,28 @@
+Source: Goodpoints, goodpoints-main/goodpoints.
+Upstream license: LICENSE, from goodpoints-main/LICENSE.
+
+CTT: Carles Domingo-Enrich, Raaz Dwivedi, Lester Mackey,
+"Compress Then Test: Powerful Kernel Testing in Near-linear Time."
+https://arxiv.org/abs/2301.05974
+
+The CTT implementation consists of compress.py, compressc.pyx, cttc.pyx,
+gaussianc.pyx/.pxd, ktc.pyx/.pxd, and laplacec.pyx/.pxd.
+Imports and Cython imports use the methods.ctt package.
+
+ctt.py provides the CTT algorithm and CttResult interface. Group weights are
+normalized by bin counts. compress.py performs standard thinning and returns
+all selected indices when the oversampling level requires no compression.
+Native routines implement recursive compression, target kernel thinning,
+Gaussian/Laplace bin sums, signed permutation sums, and rejection calibration.
+
+The product-Laplace kernel is
+
+  exp(-sum_j sigma[j] * abs(x[j] - y[j])).
+
+laplacec.pyx is adapted from the product-Laplace extension at
+Git commit 6e9fe00:new_codes/methods/ctt/laplacec.pyx.
+laplacec.pxd declares its native interface. compressc.pyx uses the kernel for
+Compress and rejects unsupported kernel names.
+
+setup.py builds five native modules within methods.ctt. The package does not
+require an external Goodpoints installation.

@@ -1,0 +1,14 @@
+Recursive AKRLS landmark sampling follows the recursive ridge leverage-score
+procedure in Algorithm 3 of:
+
+  Cameron Musco and Christopher Musco,
+  "Recursive Sampling for the Nyström Method", NeurIPS 2017.
+  https://github.com/axelv/recursive-nystrom
+
+The procedure is also used by the code accompanying arXiv:2502.13570v4:
+
+  nystrom-mmd-paper-main/recursive_nystrom.py
+
+This implementation uses a NumPy RandomState stream, final sampling without
+replacement, and Cython kernel and ridge-residual calculations.
+See THIRD_PARTY_NOTICES for copyright and license information.
